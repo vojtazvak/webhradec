@@ -1,2 +1,76 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Římskokatolická farnost Hradec nad Moravicí</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-<h1>Ahoj</h1>
+    <!-- Navigace -->
+    <header class="navbar">
+        <div class="logo">Římskokatolická farnost<br>Hradec nad Moravicí</div>
+        <nav class="nav-links">
+            <a href="#">Pořad bohoslužeb</a>
+            <a href="#">Ohlášky</a>
+            <a href="#">Kontakty</a>
+            <div class="dropdown">
+                <button class="dropdown-btn">Další <span class="arrow">▼</span></button>
+                <div class="dropdown-content">
+                    <a href="#">Pastorační rada</a>
+                    <a href="#">Ekonomická rada</a>
+                    <a href="#">Fotogalerie</a>
+                    <a href="#">Historie</a>
+                    <a href="#">Ke stažení</a>
+                </div>
+            </div>
+        </nav>
+        <!-- Mobilní menu tlačítko -->
+        <button class="menu-toggle" id="mobile-menu-btn">☰</button>
+    </header>
+
+    <!-- Hlavní obsah (Hero sekce) -->
+    <main class="hero-container">
+        
+        <!-- Levá textová strana -->
+        <section class="hero-text">
+            <h1>Římskokatolická farnost<br>Hradec nad Moravicí</h1>
+            
+            <div class="main-menu-list">
+                <a href="#" class="menu-item">Pořad bohoslužeb <span class="item-arrow">→</span></a>
+                <a href="#" class="menu-item">Ohlášky <span class="item-arrow">→</span></a>
+                <a href="#" class="menu-item">Kontakty <span class="item-arrow">→</span></a>
+                <div class="menu-item dropdown-toggle">Další <span class="item-arrow">↓</span></div>
+            </div>
+
+            <div class="scroll-indicator">
+                <span class="mouse-icon">🖱️</span>
+                <span class="scroll-text">SCROLLUJTE DOLŮ</span>
+            </div>
+        </section>
+
+        <!-- Pravá strana s rotujícím zaobleným karuselem -->
+        <section class="hero-carousel">
+            <div class="carousel-arc-wrapper">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Fotky můžete snadno měnit přepsáním src -->
+                    <div class="carousel-slide active"><img src="https://picsum.photos/id/1011/600/800" alt="Farnost 1"></div>
+                    <div class="carousel-slide"><img src="https://picsum.photos/id/1015/600/800" alt="Farnost 2"></div>
+                    <div class="carousel-slide"><img src="https://picsum.photos/id/1016/600/800" alt="Farnost 3"></div>
+                    <div class="carousel-slide"><img src="https://picsum.photos/id/1018/600/800" alt="Farnost 4"></div>
+                </div>
+            </div>
+            
+            <!-- Ovládací šipky přesně podle designu -->
+            <div class="carousel-controls">
+                <button class="ctrl-btn prev" id="prevBtn">←</button>
+                <button class="ctrl-btn next" id="nextBtn">→</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

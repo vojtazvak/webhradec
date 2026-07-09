@@ -1,0 +1,257 @@
+:root {
+    --primary-color: #0d2c6c; /* Elegantní tmavě modrá z návrhu */
+    --text-color: #1a1a1a;
+    --bg-color: #fcfcfc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* Navigace */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 8%;
+    position: absolute;
+    width: 100%;
+    z-index: 10;
+}
+
+.logo {
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    color: var(--text-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a, .dropdown-btn {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 500;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+/* Rozbalovací menu (Dropdown) v navigaci */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: white;
+    min-width: 180px;
+    box-shadow: 0px 8px 24px rgba(0,0,0,0.08);
+    border-radius: 12px;
+    padding: 10px 0;
+    z-index: 100;
+}
+
+.dropdown-content a {
+    color: var(--text-color);
+    padding: 12px 20px;
+    display: block;
+    font-size: 0.9rem;
+}
+
+.dropdown-content a:hover {
+    background-color: #f5f7fa;
+    color: var(--primary-color);
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Hlavní sekce Grid layout */
+.hero-container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    min-height: 100vh;
+    padding-left: 8%;
+    align-items: center;
+}
+
+.hero-text h1 {
+    font-size: 3.2rem;
+    font-weight: 400;
+    color: var(--text-color);
+    line-height: 1.15;
+    margin-bottom: 50px;
+}
+
+/* Hlavní vertikální menu */
+.main-menu-list {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #e0e0e0;
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: padding-left 0.3s;
+}
+
+.menu-item:hover {
+    padding-left: 10px;
+}
+
+.scroll-indicator {
+    margin-top: 60px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: #888;
+}
+
+/* Pravá strana - Obloukový Karusel */
+.hero-carousel {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* Vytvoření ikonického obloukového výřezu z grafického návrhu */
+.carousel-arc-wrapper {
+    width: 140%;
+    height: 90vh;
+    border-radius: 100% 0 0 100% / 50% 0 0 50%;
+    overflow: hidden;
+    position: relative;
+    box-shadow: -10px 10px 30px rgba(0,0,0,0.05);
+}
+
+.carousel-track {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Ovládací šipky karuselu dole na středu fotky */
+.carousel-controls {
+    position: absolute;
+    bottom: 10%;
+    left: -40px;
+    display: flex;
+    gap: 15px;
+    z-index: 5;
+}
+
+.ctrl-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    background: rgba(255, 255, 255, 0.9);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.ctrl-btn:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* Mobilní responzivita (Předělání na rozložení pod sebou dle obrázku) */
+@media (max-width: 992px) {
+    .navbar {
+        padding: 20px 5%;
+    }
+    .nav-links {
+        display: none; /* Pro jednoduchost schováno, aktivuje se přes JS */
+    }
+    .menu-toggle {
+        display: block;
+    }
+    .hero-container {
+        grid-template-columns: 1fr;
+        padding: 120px 5% 50px 5%;
+        text-align: left;
+    }
+    .hero-text h1 {
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+    }
+    .hero-carousel {
+        height: 50vh;
+        margin-top: 40px;
+        justify-content: center;
+    }
+    .carousel-arc-wrapper {
+        width: 100%;
+        height: 100%;
+        border-radius: 24px; /* Na mobilu dává smysl klasické zaoblení nebo mírný oblouk */
+    }
+    .carousel-controls {
+        left: auto;
+        right: 20px;
+        bottom: 20px;
+    }
+}
